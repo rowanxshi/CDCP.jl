@@ -11,7 +11,7 @@ end
 
 function init_solverx(::Type{Naive}, obj; z=nothing, incremental=nothing, kwargs...)
 	solver = Naive([0], z, incremental)
-	x = collect(obj.ℒ)
+	x = convert(Vector{Bool}, obj.ℒ)
 	solver, x
 end
 function reinit!(cdcp::CDCProblem{<:Naive}; obj=cdcp.obj, fcall=true, memo=true, solverkw...)
