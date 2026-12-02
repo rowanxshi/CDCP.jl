@@ -19,10 +19,17 @@ jobs:
       matrix:
         julia-version: ['lts', '1', 'pre']
         julia-arch: [x64, x86]
-        os: [ubuntu-latest, windows-latest, macOS-latest]
+        os: [ubuntu-latest, windows-latest, macos-26-intel]
         exclude:
-          - os: macOS-latest
+          - os: macos-26-intel
             julia-arch: x86
+          # Windows x86 binaries are unavailable for the current LTS and prerelease.
+          - os: windows-latest
+            julia-arch: x86
+            julia-version: 'lts'
+          - os: windows-latest
+            julia-arch: x86
+            julia-version: 'pre'
 
     steps:
       - uses: actions/checkout@v4
