@@ -54,7 +54,6 @@ function refine!(solver::SqueezingPolicy, zleft0, itemstates_left0, zright0, ite
 				return solver
 			end
 		end
-		itemstates0 = singlecdcp.solver.scdca ? itemstates0 : setitemstates_scdcb(itemstates0, itemstates_left)
 		itemstates_middle = solve!(singlecdcp, zmiddle, itemstates0).x
 		if (itemstates_middle == itemstates_left) || (itemstates_middle == itemstates_right)
 			push!(intervalchoices, IntervalChoice(zleft, zmiddle, itemstates_left), IntervalChoice(zmiddle, zright, itemstates_right))
